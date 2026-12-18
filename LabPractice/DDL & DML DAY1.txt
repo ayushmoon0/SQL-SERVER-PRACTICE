@@ -1,0 +1,182 @@
+                                                DDL & DML
+                                              ============
+
+Topics:DDL(create),DML(insert)
+
+
+1.Create a STUDENT table with the following columns:
+
+-----> SID
+
+-----> SNAME
+
+-----> GENDER
+
+-----> FEE
+
+-----> DOB
+		create table STUDENT
+		(sid INT, sname VARCHAR(30),gender CHAR(5),fees MONEY, dob DATE)
+
+
+2.What is the command to view the structure of the STUDENT table.
+
+		SP_HELP STUDENT
+
+
+3.insert the following records into the STUDENT table.
+
+   SID        SNAME        GENDER          FEE           DOB
+ -------    ----------    ---------     ---------    ------------
+    1         SURYA          M            30000       1999-12-31
+    2         ANUSHKA        F            35000       1998-04-12
+    3         KAVYA          F            28000       1999-09-12
+    4         SHREYAS        M            40000       1996-01-08
+    5         PREETHI        F            45000       1998-12-16
+       
+insert into student values 
+	(1,'surya','m',30000,'1999-12-31'),
+										(2,'anushka','f',35000,'1998-04-12'),
+										(3,'kavya','f',28000,'1996-01-08'),
+										(4,'shreyas','m',40000,'1996-01-08'),
+										(5,'preethi','f',45000,'1998-12-16')
+
+
+4.Write a query to insert a new student record with the NAME 'KIRAN' 
+  and a FEE of 50000 into the STUDENT table.
+
+	insert into student values (6,'kiran','m',50000,'1998-12-23');
+
+
+5.Write a query to display all the records from the STUDENT table.
+
+	SELECT * FROM STUDENT
+
+6.Create a table named PRODUCT with columns PID,PNAME,CATEGORY,PRICE and insert the
+  records as below.
+
+
+     PID	 PNAME   	CATEGORY	 PRICE
+    -----     ----------     --------------    ---------
+      1  	LAPTOP	       ELECTRONICS	 50000
+      2	        MOBILE	       ELECTRONICS	 20000
+      3	        CHAIR	       FURNITURE	  5000
+      4         SOFA           FURNITURE         25000
+      5	        FRIDGE	       APPLIANCES	 30000
+
+create table product 
+(pid int, pname varchar(30), category varchar(50), price money)
+
+insert into product values (1,'laptop','electronics',50000),
+										(2,'mobile','electronics',20000),
+										(3,'chair','furniture',5000),
+										(4,'sofa','furniture',25000),
+										(5,'fridge','appliances',30000)
+
+
+
+7.Write a query to display product names and categories from PRODUCT table?
+
+	select pname, category from product
+
+
+8.Write a query to display product names,categories and prices from PRODUCT table?
+		select pname,category, price from product
+
+
+-----------------------------------------------------------------------------------------------------
+1.What is DATABASE?
+
+Database is a place where we can store structured collection
+of interrelated data.
+
+------------------------------------------------------------------------------------------------------
+2.What is SQL?
+
+  SQL is structured query language.in sql we are writing queries.
+with the help of queries we are communicating with the database.
+
+ 
+------------------------------------------------------------------------------------------------------
+3.What are DDL commands?What is the purpose of create command?
+
+• DDL stands for Data Definition Language
+
+• DDL command are used to define structure of the table.
+
+• The following are the DDL commands.
+
+1)Create                   
+2)Alter
+3)Drop                                    
+4)Truncate
+
+
+1)Create:- create command is used to create database objects like tables, 
+=========   views,sequences,indexes,procedures,functions.....etc
+
+
+Creating a table:-
+=================
+syntax:-
+========
+create table tablename
+(
+columnname1 datatype(size),
+columnname2 datatype(size),
+........................
+);
+
+
+-----------------------------------------------------------------------------------------------------
+4.What are DML commands?
+
+• DML stands for Data Manipulation Language.
+
+• DML commands are used to manipulate data in a table.
+
+• Simply in DML all operations we are performing on data.
+
+• The following are the DML commands.
+
+1.Insert
+2.Update
+3.Delete
+4.Merge 
+
+
+
+1)insert: It is used to insert data into a table.
+========
+
+Method1:-
+========
+insert into tablename values(value1,value2,.......);
+
+
+Method2:-(Multiple rows)
+========
+
+syntax:-
+=======
+insert into tablename values(value1,value2,....),(value1,value2,....),(value1,value2,....);
+
+
+
+Method3(Skipping columns):-in first 2 methods we need to provide values for
+=========================  all the columns then only record is inserted.
+
+
+•For EG 10 columns are there i am interested to give values for only 3
+ columns then we are using Skipping column method.
+
+syntax:-
+=======
+insert into tablename(col1,col2....)values(value1,value2....);
+
+ex: 
+insert into product (category, price) values ('fashion',30000)
+
+
+
+
