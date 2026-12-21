@@ -132,7 +132,10 @@ select charindex('k','GOWTHAM RAJ')
 
 --17.Write a query to display the first name from each player name.
 
-        SELECT PLAYER_NAME, LEFT(PLAYER_NAME,CHARINDEX(' ',PLAYER_NAME)) FROM PLAYERS 
+       
+       select SUBSTRING(PLAYER_NAME,1,CHARINDEX(' ',PLAYER_NAME)-1) FROM PLAYERS
+
+       select SUBSTRING(PLAYER_NAME,CHARINDEX(' ',PLAYER_NAME)+1) FROM PLAYERS
 
 SELECT * FROM PLAYERS;
 
