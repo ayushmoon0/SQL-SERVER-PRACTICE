@@ -43,7 +43,7 @@ COMMIT
 
 		SELECT * FROM EMP WHERE DATEPART(QQ,HIREDATE) = 1
 
---8.Write a query to display the employees who are joining on SUNDAY from EMP table.
+--8.Write a query to display the emp-loyees who are joining on SUNDAY from EMP table.
 
 		SELECT * FROM EMP WHERE DATENAME(DW,HIREDATE) ='SUNDAY'
 
